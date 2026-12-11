@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Test
+        run: dotnet test tests/CopyFix.Tests.csproj -c Release
+
+      - name: Build single-file exes (runtime included)
+        shell: pwsh
+        run: ./build.ps1 -Standalone
+
+      # The same tests, run against the trimmed single-file exe that users download.
+      - name: Test the single-file exe
+        shell: pwsh
+        run: |
+          $env:COPYFIX_EXE = "$PWD/out-standalone/copyfix.exe"
+          dotnet test tests/CopyFix.Tests.csproj -c Release --no-build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copyfix-standalone
+          path: out-standalone/*.exe

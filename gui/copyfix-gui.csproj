@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <AssemblyName>copyfix-gui</AssemblyName>
+    <RootNamespace>CopyFix</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>copyfix</Product>
+    <Description>폴더 복사 검증/복구 도구 - 빠진 파일·폴더·링크를 찾아 원인을 알려 주고 복구합니다</Description>
+    <ApplicationIcon>..\assets\copyfix.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- 검사/복구 엔진은 명령줄 프로그램과 같은 소스를 그대로 쓴다 -->
+  <ItemGroup>
+    <Compile Include="..\Lang.cs;..\Model.cs;..\Native.cs;..\Scanner.cs;..\Fixer.cs;..\Diagnose.cs;..\Engine.cs" Link="core\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

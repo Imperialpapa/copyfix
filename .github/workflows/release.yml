@@ -1,0 +1,37 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the single-file exes and attach them to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Test
+        run: dotnet test tests/CopyFix.Tests.csproj -c Release
+
+      - name: Build single-file exes (runtime included)
+        shell: pwsh
+        run: ./build.ps1 -Standalone
+
+      - name: Test the single-file exe
+        shell: pwsh
+        run: |
+          $env:COPYFIX_EXE = "$PWD/out-standalone/copyfix.exe"
+          dotnet test tests/CopyFix.Tests.csproj -c Release --no-build
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out-standalone/*.exe
+          generate_release_notes: true

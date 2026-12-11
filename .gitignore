@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+out-standalone/
+TestResults/
+.vs/
+*.user
